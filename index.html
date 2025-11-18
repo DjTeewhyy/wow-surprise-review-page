@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WOW Surprise Package - Rate & Review</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- SCROLLING BANNER AT TOP -->
+    <div class="scrolling-banner">
+        <div class="scroll-text">
+            ✨ Thank You for Choosing WOW Surprise Package! ✨ 
+            We Appreciate Your Trust & Feedback! 💝 
+            Thank You for Choosing WOW Surprise Package! ✨ 
+            We Appreciate Your Trust & Feedback! 💝 
+            Thank You for Choosing WOW Surprise Package! ✨
+        </div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>✨ WOW Surprise Package ✨</h1>
+            <p>Share your experience and help others discover the magic!</p>
+        </header>
+
+        <div class="stats-container">
+            <div class="stat-box">
+                <div class="stat-number" id="totalReviews">0</div>
+                <div class="stat-label">Total Reviews</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="averageRating">0.0</div>
+                <div class="stat-label">Average Rating</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="happyCustomers">0%</div>
+                <div class="stat-label">Happy Customers</div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Review Form -->
+            <div class="card">
+                <h2>📝 Share Your Review</h2>
+                <div class="success-message" id="successMessage">
+                    Thank you! Your review has been submitted successfully! 🎉
+                </div>
+                <form id="reviewForm">
+                    <div class="form-group">
+                        <label for="name">Your Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="packageType">Package Type *</label>
+                        <select id="packageType" name="packageType" required>
+                            <option value="">Select package type</option>
+                            <option value="Birthday Surprise">Birthday Surprise</option>
+                            <option value="Anniversary Special">Anniversary Special</option>
+                            <option value="Love Package">Love Package</option>
+                            <option value="Congratulations Box">Congratulations Box</option>
+                            <option value="Get Well Soon">Get Well Soon</option>
+                            <option value="Just Because">Just Because</option>
+                            <option value="Custom Package">Custom Package</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Your Rating *</label>
+                        <div class="star-rating" id="starRating">
+                            <span class="star" data-rating="1">★</span>
+                            <span class="star" data-rating="2">★</span>
+                            <span class="star" data-rating="3">★</span>
+                            <span class="star" data-rating="4">★</span>
+                            <span class="star" data-rating="5">★</span>
+                        </div>
+                        <input type="hidden" id="rating" name="rating" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="review">Your Review *</label>
+                        <textarea id="review" name="review" required placeholder="Tell us about your experience with the WOW Surprise Package..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Submit Review</button>
+                </form>
+            </div>
+
+            <!-- Package Information -->
+            <div class="card">
+                <h2>📦 About Our Packages</h2>
+                <p style="line-height: 1.8; color: #555; margin-bottom: 20px;">
+                    WOW Surprise Packages are carefully curated boxes filled with joy, excitement, and thoughtful items tailored to make every occasion memorable. Each package is designed to bring smiles and create lasting memories.
+                </p>
+                <h3 style="color: #667eea; margin-bottom: 15px;">Why Review?</h3>
+                <ul style="line-height: 2; color: #555; padding-left: 20px;">
+                    <li>Help others choose the perfect package</li>
+                    <li>Share your joy and experiences</li>
+                    <li>Provide valuable feedback to improve our service</li>
+                    <li>Build a community of happy customers</li>
+                    <li>Inspire others to spread happiness</li>
+                </ul>
+                <div style="background: #f0f7ff; padding: 20px; border-radius: 10px; margin-top: 20px;">
+                    <h4 style="color: #667eea; margin-bottom: 10px;">💡 Review Tips</h4>
+                    <p style="color: #555; line-height: 1.6;">
+                        Be specific about what you loved, mention the occasion, describe the recipient's reaction, and share any suggestions for improvement!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reviews Display Section -->
+        <div class="reviews-section">
+            <h2>⭐ Customer Reviews</h2>
+            
+            <div class="filter-section">
+                <button class="filter-btn active" data-filter="all">All Reviews</button>
+                <button class="filter-btn" data-filter="5">5 Stars</button>
+                <button class="filter-btn" data-filter="4">4 Stars</button>
+                <button class="filter-btn" data-filter="3">3 Stars</button>
+                <button class="filter-btn" data-filter="2">2 Stars</button>
+                <button class="filter-btn" data-filter="1">1 Star</button>
+            </div>
+
+            <div id="reviewsList">
+                <div class="no-reviews">
+                    No reviews yet. Be the first to share your experience! 🌟
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@1.35.7/dist/umd/supabase.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
